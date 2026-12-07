@@ -58,7 +58,11 @@ function App() {
       setStatus('Your browser does not support speech playback.');
       return;
     }
-    window.speechSynthesis.cancel();
+    if (autoStop) window.speechSynthesis.cancel();
+    else if (window.speechSynthesis.speaking) {
+      setStatus('Stop the current preview before starting another.');
+      return;
+    }
     const utterance = new SpeechSynthesisUtterance(text);
     if (selectedVoice) utterance.voice = selectedVoice;
     utterance.rate = Number(rate);
