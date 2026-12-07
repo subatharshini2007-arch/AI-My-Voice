@@ -1,0 +1,10 @@
+{
+  "name": "AI My Voice",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "AI My Voice",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
