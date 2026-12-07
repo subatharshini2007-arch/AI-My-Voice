@@ -1,35 +1,44 @@
 # AI My Voice
 
-A browser-first meeting companion prototype. Write a message, choose a voice available on your device, and preview the message as speech. You remain in control of every message.
+AI My Voice is a browser-first meeting companion prototype. It helps you prepare messages, preview them with speech available on your device, and create a simple visual profile. You choose what to say and when to play it.
 
-## Current MVP
-- Responsive meeting-studio interface
-- Message composer with a sample message
-- Browser speech preview using the Web Speech API
-- Voice and speaking-speed selection (depends on browser/device voices)
-- Stop playback control
-- Optional profile-photo preview
-- Recent message history for the current page session
+## Pages in this branch
+
+- **Overview** — project dashboard and feature navigation.
+- **Message studio** — compose messages, choose an installed browser voice, adjust speaking pace, preview speech, save reusable messages, and view recent previews.
+- **Voice profile** — configure and test the device's available speech voices.
+- **Visual presence** — add a local profile-photo preview.
+- **Settings** — switch themes, adjust playback behavior, and clear recent activity.
 
 ## Run in GitHub Codespaces
+
 Requirements: Node.js 20.19+ or 22.12+.
 
-    npm install
-    npm run dev
+```bash
+npm install
+npm run dev
+```
 
-Open the local URL printed by Vite. For a production build, run npm run build.
+Open the local URL printed by Vite. To check a production build:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Current limitations
-This is a browser-only prototype. Speech is played through the current browser/device; it is not yet a cloned voice. The uploaded photo is a local preview, not an animated avatar. The app does not join Google Meet, replace a microphone/camera, or transmit generated audio into a meeting.
 
-Those capabilities need separate, carefully tested integrations. Use only your own voice/photo or material you have permission to use, and clearly disclose AI-generated speech or visuals to meeting participants.
+This is a front-end prototype. Speech uses the browser's built-in Web Speech API and the voices installed on the device; it is not a cloned voice. The uploaded photo is a local preview, not an animated talking avatar. The app does not join Google Meet, replace a camera or microphone, or transmit generated audio into a meeting.
 
-## Next milestones
-1. Add profile settings and consent-based voice sample management.
-2. Evaluate a free/open-source speech model and its hardware requirements.
-3. Add an avatar animation pipeline.
-4. Prototype meeting audio routing and document browser/platform limitations.
-5. Add privacy controls, accessibility checks, and deployment instructions.
+Real voice cloning, animated avatar generation, meeting audio routing, authentication, and cloud storage are separate future milestones. They must be implemented and tested before being described as working features. Use only your own voice/photo or material you have permission to use, and disclose AI-generated speech or visuals to meeting participants.
 
-## Tech stack
-React, Vite, Browser Web Speech API, and CSS.
+## Privacy notes
+
+The current UI does not upload message text or profile photos to a backend. The profile photo is held as a browser object URL and the recent message history is held in page memory. Refreshing the page clears that temporary data.
+
+## Technology
+
+- React
+- Vite
+- Browser Web Speech API
+- CSS
